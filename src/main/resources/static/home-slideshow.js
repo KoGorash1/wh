@@ -9,7 +9,8 @@
     let index = 0, timer, paused = reduced.matches, pointerX = null;
     function schedule() {
         clearTimeout(timer);
-        if (!paused && !document.hidden && !root.matches(':hover') && !root.contains(document.activeElement)) {
+        const keyboardFocus = root.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+        if (!paused && !document.hidden && !keyboardFocus) {
             timer = setTimeout(() => show(index + 1), 6000);
         }
     }
@@ -42,9 +43,7 @@
         show(index + (event.key === 'ArrowRight' ? 1 : -1), true);
         if (slideFocused) slides[index].focus();
     });
-    root.addEventListener('pointerenter', () => clearTimeout(timer));
-    root.addEventListener('pointerleave', schedule);
-    root.addEventListener('focusin', () => clearTimeout(timer));
+    root.addEventListener('focusin', schedule);
     root.addEventListener('focusout', () => setTimeout(schedule, 0));
     root.addEventListener('touchstart', event => { pointerX = event.touches[0].clientX; }, { passive: true });
     root.addEventListener('touchend', event => {
