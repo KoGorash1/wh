@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet" th:href="@{/style.css(v=8)}">
+    <link rel="stylesheet" th:href="@{/style.css(v=13)}">
 </head>
 
 <body class="page-home" id="top">
@@ -145,31 +145,31 @@
                 </a>
             </div>
 
-            <div class="hero-right">
-                <img th:src="@{/images/auth/domstr/01_Главная_баннер_раковина.jpg}"
-                     alt="Раковина в современном интерьере">
-
-                <a class="hero-hotspot"
-                   th:href="@{/catalog(category='Раковины')}"
-                   aria-label="Раковина «Пласт»">
-                    <svg width="14" height="14" fill="none" stroke="currentColor"
-                         stroke-width="1.6" stroke-linecap="round"
-                         viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v16M4 12h16"/>
-                    </svg>
+            <div class="hero-right home-slideshow" id="homeSlideshow" role="region" aria-roledescription="карусель" aria-label="Коллекции для вашего дома" tabindex="0">
+                <a class="home-slide is-active" href="/catalog?category=Раковины" aria-label="Раковины — открыть каталог">
+                    <img src="/images/auth/domstr/01_Главная_баннер_раковина.jpg" alt="Раковина в современном интерьере" fetchpriority="high">
+                    <span class="home-slide-caption"><small>Каждый день начинается с комфорта</small><strong>Раковины</strong><span>Смотреть коллекцию ↗</span></span>
                 </a>
-
-                <a class="hero-badge" th:href="@{/catalog(category='Раковины')}">
-                    <span class="hero-badge-label">В интерьере</span>
-                    <span class="hero-badge-name">Раковина «Пласт»</span>
-                    <svg width="16" height="16" fill="none" stroke="currentColor"
-                         stroke-width="1.4" stroke-linecap="round"
-                         stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M7 17L17 7M8 7h9v9"/>
-                    </svg>
+                <a class="home-slide" href="/catalog?category=Смесители" aria-label="Смесители — открыть каталог" aria-hidden="true" tabindex="-1">
+                    <img src="/images/auth/domstr/03_Категория_смесители.jpg" alt="Смесители для ванной комнаты" decoding="async">
+                    <span class="home-slide-caption"><small>Продумано до последней капли</small><strong>Смесители</strong><span>Смотреть коллекцию ↗</span></span>
                 </a>
+                <a class="home-slide" href="/catalog?category=Душевые%20системы" aria-label="Душевые системы — открыть каталог" aria-hidden="true" tabindex="-1">
+                    <img src="/images/auth/domstr/04_Категория_душевые_системы.jpg" alt="Душевая система в интерьере" decoding="async">
+                    <span class="home-slide-caption"><small>Время для себя</small><strong>Душевые системы</strong><span>Смотреть коллекцию ↗</span></span>
+                </a>
+                <div class="home-slide-controls">
+                    <button type="button" class="home-slide-arrow" data-step="-1" aria-label="Предыдущий слайд">←</button>
+                    <div class="home-slide-dots" aria-label="Выбор слайда">
+                        <button type="button" class="is-active" aria-label="Слайд 1: Раковины" aria-current="true"></button>
+                        <button type="button" aria-label="Слайд 2: Смесители"></button>
+                        <button type="button" aria-label="Слайд 3: Душевые системы"></button>
+                    </div>
+                    <button type="button" class="home-slide-arrow" data-step="1" aria-label="Следующий слайд">→</button>
+                    <button type="button" class="home-slide-pause" aria-label="Приостановить слайд-шоу" aria-pressed="false">Ⅱ</button>
+                </div>
+                <span class="home-slide-status" aria-live="polite" aria-atomic="true"></span>
             </div>
-
         </section>
     </div>
 
@@ -409,8 +409,7 @@
     </div>
 </footer>
 
-<script th:src="@{/script.js}"></script>
+<script th:src="@{/script.js}"></script><script src="/home-slideshow.js?v=1" defer></script>
 
 </body>
 </html>
-
