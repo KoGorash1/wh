@@ -6,6 +6,19 @@
     const dots = [...root.querySelectorAll('.home-slide-dots button')];
     const pause = root.querySelector('.home-slide-pause');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const track = document.createElement('div');
+    track.className = 'home-slide-track';
+    const clone = slide => {
+        const copy = slide.cloneNode(true);
+        copy.classList.remove('is-active');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.setAttribute('inert', '');
+        copy.tabIndex = -1;
+        return copy;
+    };
+    track.append(clone(slides[slides.length - 1]), ...slides, clone(slides[0]));
+    root.prepend(track);
+    track.style.transform = 'translate3d(-100%, 0, 0)';
     let index = 0, timer, paused = reduced.matches, pointerX = null, moving = false;
     function schedule() {
         clearTimeout(timer);
@@ -17,27 +30,23 @@
     function show(next, manual = false) {
         if (moving) return;
         const previous = index;
-        const direction = next > index ? 1 : -1;
         index = (next + slides.length) % slides.length;
         if (index === previous) { schedule(); return; }
+        const destination = next < 0 ? 0 : next >= slides.length ? slides.length + 1 : index + 1;
+        const finalPosition = `translate3d(-${(index + 1) * 100}%, 0, 0)`;
         if (!reduced.matches) {
             moving = true;
-            const outgoing = slides[previous];
-            outgoing.classList.add('is-leaving');
-            const timing = { duration: 1200, easing: 'cubic-bezier(.22,.61,.36,1)' };
-            outgoing.animate([
-                { transform: 'translateX(0)' },
-                { transform: `translateX(${-direction * 100}%)` },
-            ], timing);
-            const incoming = slides[index].animate([
-                { transform: `translateX(${direction * 100}%)` },
-                { transform: 'translateX(0)' },
-            ], timing);
-            incoming.finished.finally(() => {
-                outgoing.classList.remove('is-leaving');
+            const motion = track.animate([
+                { transform: `translate3d(-${(previous + 1) * 100}%, 0, 0)` },
+                { transform: `translate3d(-${destination * 100}%, 0, 0)` },
+            ], { duration: 1800, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+            motion.finished.then(() => {
+                track.style.transform = finalPosition;
+                motion.cancel();
                 moving = false;
+                schedule();
             });
-        }
+        } else track.style.transform = finalPosition;
         slides.forEach((slide, i) => {
             slide.classList.toggle('is-active', i === index);
             slide.setAttribute('aria-hidden', String(i !== index));
