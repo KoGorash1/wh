@@ -3354,22 +3354,37 @@ tbody tr.is-sel td { background: #faf8f5; }
 }
 
 /* Sequential photo stacks on home category cards */
-.category-peek { position: relative; min-width: 0; }
+.category-peek { position: relative; min-width: 0; perspective: 1200px; }
 .category-peek:hover, .category-peek:focus-within { z-index: 5; }
-.category-peek-panel { position: absolute; z-index: 4; inset: 0 0 42px; visibility: hidden; pointer-events: none; transition: visibility 0s .6s; }
-.category-peek-product { position: absolute; inset: 8px; display: flex; flex-direction: column; padding: 12px; border: 1px solid #e6e9e2; border-radius: 12px; background: #fff; box-shadow: 0 16px 36px rgba(13,40,52,.18); text-decoration: none; color: var(--ink); opacity: 0; transform: translateY(36px) scale(.93); transform-origin: center bottom; transition: opacity .55s ease, transform .85s cubic-bezier(.22,1,.36,1); transition-delay: 0s; }
-.category-peek-product img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: contain; background: #fff; border-radius: 5px; }
+.category-peek > .catalog-card .catalog-img { transition: filter .8s ease, transform .9s cubic-bezier(.22,1,.36,1); }
+.category-peek-panel { position: absolute; z-index: 4; inset: 0 0 42px; visibility: hidden; pointer-events: none; transition: visibility 0s 1.1s; }
+.category-peek-product {
+    --fan-x: calc((var(--peek-index) - 1) * 24px);
+    --fan-y: calc(-26px - var(--peek-index) * 24px);
+    --fan-angle: calc((var(--peek-index) - 1) * 7deg);
+    position: absolute; inset: 12px; display: flex; flex-direction: column; padding: 12px;
+    border: 1px solid #e6e9e2; border-radius: 14px; background: #fff;
+    box-shadow: 0 4px 10px rgba(13,40,52,0); text-decoration: none; color: var(--ink);
+    opacity: 0; transform: translate3d(0,100px,-80px) rotateX(-14deg) scale(.84);
+    transform-origin: 50% 90%; backface-visibility: hidden;
+    transition: transform 1.15s cubic-bezier(.16,1,.3,1), opacity .65s ease, box-shadow 1s ease;
+    transition-delay: calc((2 - var(--peek-index)) * 90ms);
+}
+.category-peek-product img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: contain; background: #fff; border-radius: 6px; }
 .category-peek-product > span:not(.category-peek-arrow) { padding: 12px 4px 2px; }
 .category-peek-product strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--sans), sans-serif; font-size: 12px; font-weight: 500; line-height: 1.4; }
 .category-peek-product small, .category-peek-arrow { display: none; }
-.category-peek-product:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.category-peek-product:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; z-index: 5; }
 .category-peek:not(.peek-dismissed):focus-within .category-peek-panel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
-.category-peek:not(.peek-dismissed):focus-within .category-peek-product { opacity: 1; transform: translateY(calc(-20px * var(--peek-index))) rotate(calc((var(--peek-index) - 1) * 4deg)); transition-delay: calc(var(--peek-index) * 350ms); }
-@media (hover: hover) and (pointer: fine) {
-    .category-peek:not(.peek-dismissed):hover .category-peek-panel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
-    .category-peek:not(.peek-dismissed):hover .category-peek-product { opacity: 1; transform: translateY(calc(-20px * var(--peek-index))) rotate(calc((var(--peek-index) - 1) * 4deg)); transition-delay: calc(var(--peek-index) * 350ms); }
-    .category-peek-product:focus-visible { z-index: 5; }
+.category-peek:not(.peek-dismissed):focus-within .category-peek-product {
+    opacity: 1; transform: translate3d(var(--fan-x),var(--fan-y),0) rotate(var(--fan-angle)) scale(1);
+    box-shadow: 0 22px 48px rgba(13,40,52,.2); transition-delay: calc(80ms + var(--peek-index) * 240ms);
 }
-@media (prefers-reduced-motion: reduce) {
-    .category-peek-panel, .category-peek-product { transition: none !important; }
+@media (hover: hover) and (pointer: fine) {
+    .category-peek:not(.peek-dismissed):hover > .catalog-card .catalog-img { transform: scale(.98); }
+    .category-peek:not(.peek-dismissed):hover .category-peek-panel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+    .category-peek:not(.peek-dismissed):hover .category-peek-product {
+        opacity: 1; transform: translate3d(var(--fan-x),var(--fan-y),0) rotate(var(--fan-angle)) scale(1);
+        box-shadow: 0 22px 48px rgba(13,40,52,.2); transition-delay: calc(80ms + var(--peek-index) * 240ms);
+    }
 }
