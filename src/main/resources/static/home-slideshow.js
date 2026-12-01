@@ -6,7 +6,7 @@
     const dots = [...root.querySelectorAll('.home-slide-dots button')];
     const pause = root.querySelector('.home-slide-pause');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0, timer, paused = reduced.matches, pointerX = null;
+    let index = 0, timer, paused = reduced.matches, pointerX = null, moving = false;
     function schedule() {
         clearTimeout(timer);
         const keyboardFocus = root.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
@@ -15,7 +15,29 @@
         }
     }
     function show(next, manual = false) {
+        if (moving) return;
+        const previous = index;
+        const direction = next > index ? 1 : -1;
         index = (next + slides.length) % slides.length;
+        if (index === previous) { schedule(); return; }
+        if (!reduced.matches) {
+            moving = true;
+            const outgoing = slides[previous];
+            outgoing.classList.add('is-leaving');
+            const timing = { duration: 1200, easing: 'cubic-bezier(.22,.61,.36,1)' };
+            outgoing.animate([
+                { transform: 'translateX(0)' },
+                { transform: `translateX(${-direction * 100}%)` },
+            ], timing);
+            const incoming = slides[index].animate([
+                { transform: `translateX(${direction * 100}%)` },
+                { transform: 'translateX(0)' },
+            ], timing);
+            incoming.finished.finally(() => {
+                outgoing.classList.remove('is-leaving');
+                moving = false;
+            });
+        }
         slides.forEach((slide, i) => {
             slide.classList.toggle('is-active', i === index);
             slide.setAttribute('aria-hidden', String(i !== index));
