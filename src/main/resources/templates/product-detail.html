@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:wght@400;500&display=swap"
           rel="stylesheet">
 
-    <link rel="stylesheet" th:href="@{/style.css(v=8)}">
+    <link rel="stylesheet" th:href="@{/style.css(v=9)}">
 </head>
 
 <body class="page-product" id="top">
@@ -138,6 +138,11 @@
 
     <!-- Хлебные крошки -->
     <nav class="pd-crumbs" aria-label="Хлебные крошки">
+        <a class="pd-back" id="pdBack" th:href="@{/catalog}" aria-label="Вернуться назад">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+            <span>Назад</span>
+        </a>
+        <span class="pd-back-separator" aria-hidden="true">·</span>
         <a th:href="@{/catalog}">Каталог</a>
         <span>/</span>
 
@@ -351,7 +356,7 @@
 
 </footer>
 
-<script th:src="@{/script.js(v=14)}"></script>
+<script th:src="@{/script.js(v=15)}"></script>
 
 </body>
 </html>

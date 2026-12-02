@@ -2763,6 +2763,10 @@ input:checked + .slider:before {
 .pd-crumbs a { text-decoration: none; }
 .pd-crumbs a:hover { color: var(--ink); }
 .pd-crumbs b { font-weight: 400; color: var(--ink); }
+.pd-crumbs .pd-back { display: inline-flex; align-items: center; gap: 7px; color: var(--navy); font-weight: 500; }
+.pd-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.pd-back:hover svg { transform: translateX(-3px); }
+.pd-back-separator { color: var(--line); }
 .pd-top { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 
 .pd-main { position: relative; aspect-ratio: 1.48; background: #fff; overflow: hidden; }

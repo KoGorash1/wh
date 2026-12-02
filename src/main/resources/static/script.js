@@ -784,6 +784,7 @@
 
             const pdCrumbEl = $('pdCrumb');
             const pdCatEl = $('pdCat');
+            const pdBackEl = $('pdBack');
             const pdKickerEl = $('pdKicker');
             const pdPriceEl = $('pdPrice');
             const pdTableEl = $('pdTable');
@@ -802,6 +803,17 @@
             const pdAddTextEl = $('pdAddText');
             const pdAdd = $('pdAdd');
             const canBuy = p.price != null && Number(p.price) > 0 && Number(p.stock) > 0;
+
+            if (pdBackEl && history.length > 1 && document.referrer) {
+                try {
+                    if (new URL(document.referrer).origin === location.origin) {
+                        pdBackEl.addEventListener('click', (event) => {
+                            event.preventDefault();
+                            history.back();
+                        });
+                    }
+                } catch { /* The catalog link remains as a safe fallback. */ }
+            }
 
             document.title = (p.title || 'Товар') + ' — Белый Дом';
             if (pdCrumbEl) pdCrumbEl.textContent = p.title || '';
