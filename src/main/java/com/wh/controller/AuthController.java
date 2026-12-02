@@ -5,6 +5,7 @@ import com.wh.model.User;
 import com.wh.repository.UserRepository;
 import com.wh.service.PasswordPolicy;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,7 +34,7 @@ public class AuthController {
     @PostMapping("/login")
     public String login(@RequestParam String username,
                         @RequestParam String password,
-                        HttpSession session) {
+                        HttpServletRequest request) {
 
         User user = findUser(username);
 
@@ -41,7 +42,8 @@ public class AuthController {
             return "redirect:/login?error";
         }
 
-        startSession(session, user);
+        request.changeSessionId();
+        startSession(request.getSession(), user);
 
         if (isStaffRole(user.getRole())) {
             return "redirect:/admin";
