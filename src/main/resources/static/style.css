@@ -2615,6 +2615,7 @@ input:checked + .slider:before {
 .cnav.is-open .cnav-panel a { opacity: 1; transform: translateY(0) scale(1); }
 .cnav a:hover { background: rgba(255,255,255,.08); color: var(--gold); }
 .cnav a.on { color: var(--gold); background: rgba(255,255,255,.07); }
+.cnav-bar .cnav-quick a { opacity: 1; transform: none; will-change: auto; }
 
 .cband { background: #e5e9e3; padding: clamp(20px, 3vw, 34px) 0 clamp(26px, 3.4vw, 44px); }
 .ccrumbs { font-size: 12px; color: var(--muted); }
