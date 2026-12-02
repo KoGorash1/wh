@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/style.css(v=12)}">
+    <link rel="stylesheet" th:href="@{/style.css(v=13)}">
 </head>
 <body class="page-catalog" id="top">
 
@@ -54,6 +54,13 @@
             <span>Категории</span>
         </button>
         <span class="cnav-current" id="currentCatalogCategory">Все товары</span>
+        <div class="cnav-quick" aria-label="Популярные категории">
+            <a th:href="@{/catalog(category='Раковины')}">Раковины</a>
+            <a th:href="@{/catalog(category='Смесители')}">Смесители</a>
+            <a th:href="@{/catalog(category='Ванны')}">Ванны</a>
+            <a th:href="@{/catalog(category='Унитазы')}">Унитазы</a>
+            <a th:href="@{/catalog(category='Зеркала')}">Зеркала</a>
+        </div>
     </div>
     <div class="cnav-panel" id="categoryMenu" aria-hidden="true">
         <div class="cnav-inner">
